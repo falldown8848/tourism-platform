@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ljk.tourismplatform.module.mapper.AttractionMapper">
+
+    <insert id="insert">
+        INSERT INTO attraction (images, chinese_name, english_name, address, honor, open_time, introduction, create_time, update_time, is_deleted)
+        VALUES (#{attraction.images}, #{attraction.chineseName}, #{attraction.englishName}, #{attraction.address}, #{attraction.honor},
+                #{attraction.openTime}, #{attraction.introduction}, #{attraction.createTime},
+                #{attraction.updateTime}, #{attraction.isDeleted})
+    </insert>
+
+    <update id="update">
+        UPDATE attraction
+        SET images = #{attraction.images}, chinese_name = #{attraction.chineseName},
+            english_name = #{attraction.englishName}, address = #{attraction.address}, honor = #{attraction.honor},
+            open_time = #{attraction.openTime}, introduction = #{attraction.introduction},
+            update_time = #{attraction.updateTime}
+        WHERE id = #{attraction.id}
+    </update>
+
+</mapper>
